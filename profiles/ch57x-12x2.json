@@ -1,0 +1,112 @@
+{
+  "schema": "usbwatch-profile-v1",
+  "id": "ch57x-12x2",
+  "description": "1189:8840 12-key, 2-encoder keypad; default single-key assignments (export the actual device map after programming)",
+  "streams": [
+    {
+      "id": "keyboard",
+      "endpoint": 130,
+      "direction": "IN",
+      "transfer": "INTERRUPT",
+      "event": "COMPLETE",
+      "length": 9,
+      "prefix": "01",
+      "fields": [
+        {
+          "id": "keycode",
+          "kind": "set",
+          "offset": 3,
+          "width": 1,
+          "count": 6,
+          "ignore": [
+            0
+          ],
+          "map": {
+            "4": {
+              "control": "U1"
+            },
+            "5": {
+              "control": "U2"
+            },
+            "6": {
+              "control": "U3"
+            },
+            "7": {
+              "control": "U4"
+            },
+            "8": {
+              "control": "M1"
+            },
+            "9": {
+              "control": "M2"
+            },
+            "10": {
+              "control": "M3"
+            },
+            "11": {
+              "control": "M4"
+            },
+            "12": {
+              "control": "L1"
+            },
+            "13": {
+              "control": "L2"
+            },
+            "14": {
+              "control": "L3"
+            },
+            "15": {
+              "control": "L4"
+            },
+            "32": {
+              "control": "upper.cw"
+            },
+            "31": {
+              "control": "upper.press"
+            },
+            "30": {
+              "control": "upper.ccw"
+            },
+            "35": {
+              "control": "lower.cw"
+            },
+            "34": {
+              "control": "lower.press"
+            },
+            "33": {
+              "control": "lower.ccw"
+            }
+          },
+          "invalid": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "programming": {
+    "adapter": "ch57x-standard-12x2",
+    "controls": {
+      "U1": 1,
+      "U2": 2,
+      "U3": 3,
+      "U4": 4,
+      "M1": 5,
+      "M2": 6,
+      "M3": 7,
+      "M4": 8,
+      "L1": 9,
+      "L2": 10,
+      "L3": 11,
+      "L4": 12,
+      "upper.cw": 16,
+      "upper.press": 17,
+      "upper.ccw": 18,
+      "lower.cw": 19,
+      "lower.press": 20,
+      "lower.ccw": 21
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "usbwatch-profile-v1",
+  "id": "example-sensor",
+  "description": "Illustrative 4-byte report: one unsigned 16-bit value and signed relative delta",
+  "streams": [
+    {
+      "id": "samples",
+      "endpoint": 129,
+      "direction": "IN",
+      "transfer": "INTERRUPT",
+      "event": "COMPLETE",
+      "length": 4,
+      "prefix": "01",
+      "fields": [
+        {
+          "id": "reading",
+          "kind": "scalar",
+          "offset": 1,
+          "width": 2
+        },
+        {
+          "id": "increment",
+          "kind": "delta",
+          "offset": 3,
+          "signed": true
+        }
+      ]
+    }
+  ]
+}
